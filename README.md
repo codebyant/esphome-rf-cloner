@@ -11,9 +11,15 @@ Home Assistant outage.
 ![A ceiling fan's remote, learned button by button, as one Home Assistant device](assets/screenshots/07-rf-device-page.png)
 
 > [!NOTE]
-> Pre-release. The design is settled and validated on real hardware, but this has not yet been
-> used by anyone other than its author. Expect rough edges, and read the
+> Pre-release. The design is settled and has been in regular use on real hardware since
+> September 2026, but it has only been validated on the author's setup, at 433.92 MHz. Read the
 > [limitations](#limitations) before you build one.
+
+[![Open RF Cloner Bridge in the Marketplace on your Home Assistant instance](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=codebyant&repository=esphome-rf-cloner&category=integration)
+
+The integration is in the [Home Assistant Marketplace](https://www.home-assistant.io/integrations/marketplace/),
+formerly HACS: search for **RF Cloner Bridge**, or use the button above. It needs the ESP32 bridge
+to talk to, so [build that first](#installation).
 
 ---
 
@@ -140,18 +146,19 @@ Adjust the pins and the radio settings for your board, add `wifi_ssid`, `wifi_pa
 `api_key` to your ESPHome secrets, and flash.
 
 The bridge is pinned to a release tag, so it does not need reflashing for every release: the
-Home Assistant integration updates through HACS, and a release that needs a new bridge says so
-in its notes. See [Updating](docs/installation.md#updating).
+Home Assistant integration updates through the Marketplace, and a release that needs a new bridge
+says so in its notes. See [Updating](docs/installation.md#updating).
 
 ### 2. The Home Assistant integration
 
-Not in the HACS default store yet, so add this repository as a **custom repository**:
+1. **Settings → Marketplace**, then search for **RF Cloner Bridge**
+2. **Install**, and restart Home Assistant if it asks you to
+3. **Settings → Devices & services → Add integration → RF Cloner Bridge**
+4. Pick the ESPHome node running the bridge
 
-1. HACS, then the three-dot menu, then **Custom repositories**
-2. URL `https://github.com/codebyant/esphome-rf-cloner`, type **Integration**
-3. Install **RF Cloner Bridge**, then restart Home Assistant
-4. **Settings → Devices & services → Add integration → RF Cloner Bridge**
-5. Pick the ESPHome node running the bridge
+The Marketplace is built into Home Assistant 2026.11 and newer. On 2026.8 to 2026.10, search for
+the same name in HACS instead. If it does not show up in either, add
+`https://github.com/codebyant/esphome-rf-cloner` as a custom repository of type **Integration**.
 
 Or copy `custom_components/rf_cloner/` into your Home Assistant `config/custom_components/` by
 hand and restart.
@@ -211,6 +218,23 @@ Step-by-step, with screenshots.
 | [Configuration](docs/configuration.md) | Every component option, action, trigger and entity |
 | [Architecture](docs/architecture.md) | How it works and why it is built this way |
 | [Troubleshooting](docs/troubleshooting.md) | When something does not behave |
+
+## Three months in
+
+*December 2026.* The first release went out on 18 September 2026. Since then:
+
+- **It has been reliable.** The author's bridge has been in regular use the whole time without a
+  problem.
+- **It is quick.** The ceiling fan in the screenshots responds faster to the bridge than to its own
+  remote. That is an impression from regular use, not a measurement.
+- **Commands work wherever Home Assistant does.** They are ordinary button entities, so Assist can
+  see and press them, and so can Home Assistant's widgets.
+- **It is in the store.** The integration was accepted into the HACS default store on
+  20 October 2026, and is now in the Marketplace that replaced HACS in Home Assistant 2026.11.
+
+The current release is still v0.2.1. The [limitations](#limitations) have not changed either:
+433.92 MHz OOK remains the only tested configuration. If you run RF Cloner on another band or
+board, [open an issue](https://github.com/codebyant/esphome-rf-cloner/issues) and say how it went.
 
 ## How it came to be
 

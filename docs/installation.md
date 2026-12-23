@@ -102,17 +102,41 @@ Requires **Home Assistant 2026.8 or newer**. Earlier versions lack the device re
 integration uses to link the bridge to its ESPHome node (`async_get_device_by_connection`), and
 will fail at setup.
 
-HACS refuses to install on an older version, because `hacs.json` declares the floor. A manual copy
-has nothing to enforce it, so check your version first if you install by hand.
+The Marketplace and HACS refuse to install on an older version, because `hacs.json` declares the
+floor. A manual copy has nothing to enforce it, so check your version first if you install by
+hand.
 
-### Through HACS
+### Through the Marketplace
 
-RF Cloner is not in the HACS default store, so add it as a custom repository:
+The Marketplace is built into **Home Assistant 2026.11 and newer**, where it replaces HACS.
 
-1. **HACS**, then the three-dot menu, then **Custom repositories**.
-2. Repository `https://github.com/codebyant/esphome-rf-cloner`, category **Integration**.
-3. Find **RF Cloner Bridge** in HACS and install it.
-4. Restart Home Assistant.
+[![Open RF Cloner Bridge in the Marketplace on your Home Assistant instance](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=codebyant&repository=esphome-rf-cloner&category=integration)
+
+1. Use the button, or go to **Settings → Marketplace** and search for **RF Cloner Bridge**.
+2. Open it and select **Install**.
+3. Restart Home Assistant if it asks you to.
+
+### Through HACS, before 2026.11
+
+On Home Assistant 2026.8 to 2026.10, RF Cloner is in the HACS default store:
+
+1. Open **HACS** and search for **RF Cloner Bridge**.
+2. Download it.
+3. Restart Home Assistant.
+
+If you installed through HACS and then update to 2026.11, Home Assistant moves the installation to
+the Marketplace by itself, including one added as a custom repository.
+
+### As a custom repository
+
+Only needed if the search does not find it. The repository is
+`https://github.com/codebyant/esphome-rf-cloner`, type **Integration**:
+
+- **Marketplace**: **Add from link**, in the upper-right corner. It asks you to connect GitHub if
+  you have not done so yet.
+- **HACS**: the three-dot menu, then **Custom repositories**.
+
+Then install it as above.
 
 ### By hand
 
@@ -158,8 +182,8 @@ icons, deleting and the automation actions is [home-assistant.md](home-assistant
 
 RF Cloner has two parts, released under one version number but updated separately.
 
-- **The Home Assistant integration** updates through HACS like any other (or recopy the folder),
-  then restart Home Assistant.
+- **The Home Assistant integration** updates through the Marketplace, or HACS before 2026.11,
+  like any other (or recopy the folder), then restart Home Assistant.
 - **The ESPHome bridge** does not need reflashing for every release. Most releases change only the
   integration, and their notes say *No ESPHome bridge update is required*.
 
