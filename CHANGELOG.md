@@ -14,11 +14,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Documentation
 
+- **RF Cloner Bridge is in the store.** It was accepted into the HACS default store on 2026-10-20,
+  and Home Assistant 2026.11 replaced HACS with the built-in Marketplace. The README and the
+  installation guide now lead with searching for it there, with a button that opens it directly;
+  the custom repository steps are only a fallback.
+- **A three-month status update** in the README.
 - **The ESPHome bridge is pinned to a release tag**, not `main`, in `config/rf-bridge-remote.yaml`
   and every example that pulls from GitHub, so a rebuild can no longer pick up an unreleased
   change. It starts at `v0.2.1`, whose ESPHome side is identical to every earlier release. The
-  bridge no longer needs reflashing for each release: the integration updates through HACS, and
-  release notes now say explicitly whether an ESPHome bridge update is required.
+  bridge no longer needs reflashing for each release: the integration updates through the
+  Marketplace, and release notes now say explicitly whether an ESPHome bridge update is required.
 
 ## [0.2.1] — 2026-09-23
 
